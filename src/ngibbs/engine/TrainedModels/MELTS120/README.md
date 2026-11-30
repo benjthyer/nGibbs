@@ -5,6 +5,7 @@ api_kwargs:
   melts_version: MELTS120
 summary: 'rhyolite-MELTS 1.2.0 emulator: closed-system isothermal (P, T), Cr and NoCr variants'
 license: agpl-3.0
+release: false
 ---
 
 # MELTS120: rhyolite-MELTS 1.2.0 emulator

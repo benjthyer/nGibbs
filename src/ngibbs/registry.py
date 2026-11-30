@@ -151,6 +151,8 @@ def card_problems(bundle_dir: Path) -> List[str]:
                    f"but the folder is '{bundle_dir.name}'")
     if meta.get("api") and meta["api"] not in KNOWN_APIS:
         out.append(f"{bundle_dir.name}: api '{meta['api']}' is not one of {KNOWN_APIS}")
+    if "release" in meta and not isinstance(meta["release"], bool):
+        out.append(f"{bundle_dir.name}: release must be true or false, not {meta['release']!r}")
     if meta.get("requires_ngibbs"):
         try:
             from packaging.specifiers import SpecifierSet
@@ -231,6 +233,15 @@ def checkout_models() -> Dict[str, Path]:
     if not CHECKOUT_MODELS_DIR.is_dir():
         return {}
     return {d.name: d for d in sorted(CHECKOUT_MODELS_DIR.iterdir()) if _is_bundle(d)}
+
+
+def is_held(bundle_dir: Path) -> bool:
+    """True when the model card says ``release: false``: the working copy is
+    used and benchmarked in this checkout, but releases leave it off Hugging Face."""
+    try:
+        return read_card(Path(bundle_dir)).get("release") is False
+    except Exception:
+        return False
 
 
 def baseline_dir(model: str, device: str = "cpu") -> Path:

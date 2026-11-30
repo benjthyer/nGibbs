@@ -399,10 +399,13 @@ A model is one folder, `src/ngibbs/engine/TrainedModels/<Model>/`, holding the c
      melts_version: MELTS120
    summary: one line, shown in the model index
    requires_ngibbs: ">=1.3,<3"  # optional; default: same major series, not newer than nGibbs
+   release: false               # optional: hold this model back from releases (default true)
    license: agpl-3.0
    ---
    ```
    followed by a description of the model, its data and how to cite it.
+
+   `release: false` keeps a model out of releases while it is still in development: it stays in git and is benchmarked as usual, a checkout uses it, but nothing of it is uploaded, and any version of it already released stays as it is. Remove the line to release it at the next X.Y.0 release (a patch release cannot ship it).
 3. **Baselines:** generate them (next section) into `benchmarks/<Model>/` and commit them.
 4. **Release** it in the next X.Y.0 release ([Releasing](#releasing)): it becomes `<Model>vX.Y`. Only files git tracks are published; local outputs in the folder are ignored.
 

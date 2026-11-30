@@ -77,7 +77,8 @@ def git_tag_exists(tag: str) -> bool:
 
 def make_plan(version: str, index: dict, local: dict, pypi: list, tag_exists: bool) -> dict:
     """The release plan. ``local``: {model: {'fingerprint', 'card_sha256',
-    'card_problems'}} for each working copy. Pure, so it can be unit tested."""
+    'card_problems', 'held'}} for each working copy (``held``: its card says
+    ``release: false``). Pure, so it can be unit tested."""
     reg = _registry()
     problems, warnings_, actions = [], [], []
     m = RELEASE_RE.match(version)
@@ -105,7 +106,13 @@ def make_plan(version: str, index: dict, local: dict, pypi: list, tag_exists: bo
         le = versions.get(latest, {}) if latest else {}
         a = {"model": model, "target": target, "latest": latest}
         differs = latest is None or le.get("fingerprint") != info["fingerprint"]
-        if differs and Z != 0:
+        if info.get("held"):
+            # Never staged; whatever is already released of it stays as it is.
+            kind = "held"
+            if latest and reg.version_key(latest)[0] < X:
+                warnings_.append(f"{model} is held back, and nGibbs {X}.x will not load its "
+                                 f"released {model}v{latest}.")
+        elif differs and Z != 0:
             problems.append(f"{model}: model files are {'new' if latest is None else 'changed'}, but "
                             f"{version} is a patch release. Models ship only in X.Y.0 releases "
                             f"(here {X}.{Y + 1}.0, or {X + 1}.0.0).")
@@ -150,6 +157,8 @@ def make_plan(version: str, index: dict, local: dict, pypi: list, tag_exists: bo
     for a in actions:
         if a["kind"] in ("absent", "blocked"):
             continue
+        if a["kind"] == "held" and (not a["latest"] or reg.version_key(a["latest"])[0] < X):
+            continue
         expected[a["model"]] = a["target"] if a["kind"] in UPLOAD_KINDS + ("finalize",) else a["latest"]
     return {"version": version, "prerelease": pre, "target": target, "actions": actions,
             "expected": expected, "problems": problems, "warnings": warnings_, "ok": not problems}
@@ -182,6 +191,10 @@ def plan_lines(plan: dict) -> list:
             out.append(f"Unchanged: {model} (stays {model}v{last})")
         elif k == "blocked":
             out.append(f"Blocked: {model} has new or changed files, which a patch release cannot ship")
+        elif k == "held":
+            out.append(f"Held back: {model} (release: false in its model card): not uploaded"
+                       + (f"; {model}v{last} stays as released" if last else
+                          "; not on Hugging Face, so installed nGibbs cannot load it"))
         elif k == "absent":
             out.append(f"Not in this checkout, left as is on Hugging Face: {model} (latest {model}v{last})")
     return out
@@ -203,7 +216,8 @@ def local_state(reg) -> dict:
         man = reg.bundle_manifest(d)
         out[model] = {"fingerprint": man["fingerprint"],
                       "card_sha256": man["files"].get(reg.CARD_FILE, {}).get("sha256"),
-                      "card_problems": reg.card_problems(d)}
+                      "card_problems": reg.card_problems(d),
+                      "held": reg.is_held(d)}
     return out
 
 

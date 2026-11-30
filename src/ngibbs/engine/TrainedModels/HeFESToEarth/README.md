@@ -1,7 +1,7 @@
 ---
 model: HeFESToEarth
 api: HeFESToAPI
-summary: 'HeFESTo emulator, Earth mantle: isothermal (P, T) and isentropic (P, S) with a temperature network'
+summary: 'HeFESTo emulator, Earth mantle: isothermal (P, T) and isentropic (P, S) with a temperature network. Continuous Model typpe'
 license: agpl-3.0
 ---
 
@@ -18,7 +18,8 @@ compositions and component moles, mass-balanced to the input bulk.
 | `HeFESToEarth_NPT.tar` | isothermal emulator (inputs P, T) |
 | `HeFESToEarth_NPS.tar` | isentropic emulator (inputs P, S) |
 | `HeFESToEarth_Temperature.pt` | temperature network for isentropic predictions |
-| `*_NPT/NPS_Test_subset15000.tar.gz` | validation datasets, 15,000 HeFESTo states each from the test split |
+| `*_NPT/NPS_Test_subset15000.tar.gz` | subsets of validation datasets, 15,000 HeFESTo states |
+| `*_NPT/NPS_Train_subset15000.tar.gz` | subsets of training datasets, 15,000 HeFESTo states |
 | `standards/` | HeFESTo adiabats of three standard rocks (basalt, DMM, silica-rich), run along Earth P-T conditions |
 
 ## Use

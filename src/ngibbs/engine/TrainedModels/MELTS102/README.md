@@ -5,6 +5,7 @@ api_kwargs:
   melts_version: MELTS102
 summary: 'rhyolite-MELTS 1.0.2 emulator: closed-system isothermal (P, T) and fO2-buffered (P, T, dQFM), Cr and NoCr variants'
 license: agpl-3.0
+release: false
 ---
 
 # MELTS102: rhyolite-MELTS 1.0.2 emulator

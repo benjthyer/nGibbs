@@ -124,8 +124,8 @@ def test_checkout_model_cards_are_valid():
 # --------------------------------------------------------------------------- #
 # release plan
 # --------------------------------------------------------------------------- #
-def _local(fp="F1", card="C1", problems=()):
-    return {"fingerprint": fp, "card_sha256": card, "card_problems": list(problems)}
+def _local(fp="F1", card="C1", problems=(), held=False):
+    return {"fingerprint": fp, "card_sha256": card, "card_problems": list(problems), "held": held}
 
 
 def _entry(fp="F1", card="C1", pre=False):
@@ -162,6 +162,14 @@ def test_plan_patch_release_rejects_model_changes():
     assert any("patch release" in p for p in plan["problems"])
 
 
+def test_plan_patch_release_with_unchanged_models_is_a_plain_code_release():
+    hub = {"MELTS120": {"1.1": _entry()}, "MELTS102": {"1.0": _entry()}}
+    plan, acts, _ = _plan("1.1.1", hub, {"MELTS120": _local(), "MELTS102": _local()}, pypi=["1.1.0"])
+    assert plan["ok"], plan["problems"]
+    assert {a["kind"] for a in acts.values()} == {"unchanged"}
+    assert plan["expected"] == {"MELTS120": "1.1", "MELTS102": "1.0"}
+
+
 def test_plan_patch_release_allows_model_card_updates():
     plan, acts, _ = _plan("1.1.1", {"MELTS120": {"1.1": _entry()}}, {"MELTS120": _local(card="C2")},
                           pypi=["1.1.0"])
@@ -183,6 +191,28 @@ def test_plan_prerelease_can_be_replaced_then_finalized():
     final = {"MELTS120": {"1.1": _entry(fp="F2", pre=False)}}
     plan, _, _ = _plan("1.1.0", final, {"MELTS120": _local(fp="F3")}, pypi=["1.0.0"])
     assert not plan["ok"] and any("already final" in p for p in plan["problems"])
+
+
+def test_plan_holds_back_models_marked_release_false():
+    local = {"HeFESToEarth": _local(), "MELTS120": _local(held=True), "MELTS102": _local(fp="F2", held=True)}
+    plan, acts, lines = _plan("1.0.0", {"MELTS102": {"0.9": _entry()}}, local)
+    assert plan["ok"], plan["problems"]
+    assert acts["HeFESToEarth"]["kind"] == "new"
+    assert acts["MELTS120"]["kind"] == acts["MELTS102"]["kind"] == "held"
+    assert plan["expected"] == {"HeFESToEarth": "1.0"}         # held models are not smoke-tested
+    assert any(l.startswith("Held back: MELTS120") for l in lines)
+    # in a patch release a held model's changes are not a problem, since nothing is shipped
+    plan, acts, _ = _plan("1.0.1", {"MELTS102": {"1.0": _entry()}}, {"MELTS102": _local(fp="F3", held=True)},
+                          pypi=["1.0.0"])
+    assert plan["ok"] and plan["expected"] == {"MELTS102": "1.0"}
+
+
+def test_card_release_flag(tmp_path):
+    card = "---\nmodel: {n}\napi: MELTSAPI\nsummary: s\nrelease: {r}\n---\n"
+    assert reg.is_held(_bundle(tmp_path, "A", card=card.format(n="A", r="false")))
+    assert not reg.is_held(_bundle(tmp_path, "B", card=card.format(n="B", r="true")))
+    assert not reg.is_held(_bundle(tmp_path))
+    assert any("true or false" in p for p in reg.card_problems(_bundle(tmp_path, "C", card=card.format(n="C", r="no-ish"))))
 
 
 def test_plan_major_release_carries_models_forward_and_warns_about_absent_ones():
