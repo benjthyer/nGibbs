@@ -451,9 +451,11 @@ The reference baselines for the models in this repository live in [`benchmarks/<
 
 Jupyter notebooks in [`notebooks/`](notebooks/):
 
-- [`HeFESTo_tutorial.ipynb`](notebooks/HeFESTo_tutorial.ipynb): inputs, `ForwardMB`, and EOS properties for the HeFESTo emulators
+- [`HeFESTo_tutorial.ipynb`](notebooks/HeFESTo_tutorial.ipynb): choosing and downloading models, `ForwardMB` and EOS properties, isentropes, lithosphere profiles, and checking the emulator against HeFESTo (standard rocks, validation dataset, training coverage, your own runs)
 - [`HeFESTo_EarthAdiabatTutorial.ipynb`](notebooks/HeFESTo_EarthAdiabatTutorial.ipynb): mantle adiabats with `get_isentrope`
-- [`MELTS_tutorial.ipynb`](notebooks/MELTS_tutorial.ipynb): MELTS emulators, PetThermoTools-style output, and buffered runs
+- [`MELTS_tutorial.ipynb`](notebooks/MELTS_tutorial.ipynb): MELTS emulators, PetThermoTools-style output and comparison, EOS properties, buffered runs, a phase diagram, and checking the emulator against alphaMELTS
+
+The two tutorials above use only the installed package (`pip install ngibbs`); run them from anywhere.
 
 ---
 
