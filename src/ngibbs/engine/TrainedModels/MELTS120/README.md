@@ -3,9 +3,8 @@ model: MELTS120
 api: MELTSAPI
 api_kwargs:
   melts_version: MELTS120
-summary: 'rhyolite-MELTS 1.2.0 emulator: closed-system isothermal (P, T), Cr and NoCr variants'
+summary: 'rhyolite-MELTS 1.2.0 emulator: closed-system isothermal (P, T), Cr and NoCr variants. Single clinopyroxene. Affinity Model type'
 license: agpl-3.0
-release: false
 ---
 
 # MELTS120: rhyolite-MELTS 1.2.0 emulator
@@ -20,7 +19,7 @@ input bulk.
 | File | Contents |
 |---|---|
 | `120Closed_{Cr,NoCr}_NPT.tar` | closed-system isothermal emulators (inputs P, T) |
-| `*_Test_subset15000.tar.gz` | validation datasets, 15,000 MELTS states per emulator from the test split |
+| `*_Test_subset15000.tar.gz` | subsets of validation datasets, 15,000 MELTS states per emulator |
 | `standards/` | alphaMELTS isobaric runs of three standard rocks (Bishop Tuff, lherzolite, MORB), Cr and NoCr |
 
 ## Use
