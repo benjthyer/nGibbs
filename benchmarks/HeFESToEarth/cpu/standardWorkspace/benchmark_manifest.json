@@ -1,0 +1,152 @@
+{
+  "created_utc": "2026-11-24T04:54:14+00:00",
+  "api": "HeFESToAPI",
+  "model": "HeFESToEmulator",
+  "model_dir": "/home/bthyer/nGibbs/src/ngibbs/engine/TrainedModels/HeFESToEarth",
+  "workspace_dir": "/home/bthyer/nGibbs/src/ngibbs/deployment_tests/HeFESToAdiabatStandards/Earth",
+  "workspace_kind": "standard",
+  "simulator": "hefesto",
+  "pathways": [
+    "isothermal",
+    "isentropic"
+  ],
+  "n_simulations_found": 3,
+  "n_simulations_benchmarked": 3,
+  "n_assemblages": {
+    "isothermal": 420,
+    "isentropic": 420
+  },
+  "groups": {
+    "isothermal": {
+      "variant": null,
+      "pathway": "isothermal",
+      "n_rows_parsed": 423,
+      "n_rows_dropped_unmodelled_phase": 0,
+      "n_rows_dropped_out_of_pressure_range": 3,
+      "n_rows_dropped_invalid": 0,
+      "unmodelled_phases": {},
+      "simulations": {
+        "BASALTadiabat": 140,
+        "DMMadiabat": 140,
+        "SILICAadiabat": 140
+      },
+      "n_simulations": 3,
+      "n_assemblages": 420,
+      "dataset_signature": "dc3a363effad78e6d60cb88029bdd80e6371fb11",
+      "mass_balance": "iterative"
+    },
+    "isentropic": {
+      "variant": null,
+      "pathway": "isentropic",
+      "n_rows_parsed": 423,
+      "n_rows_dropped_unmodelled_phase": 0,
+      "n_rows_dropped_out_of_pressure_range": 3,
+      "n_rows_dropped_invalid": 0,
+      "unmodelled_phases": {},
+      "simulations": {
+        "BASALTadiabat": 140,
+        "DMMadiabat": 140,
+        "SILICAadiabat": 140
+      },
+      "n_simulations": 3,
+      "n_assemblages": 420,
+      "dataset_signature": "dc3a363effad78e6d60cb88029bdd80e6371fb11",
+      "mass_balance": "iterative"
+    }
+  },
+  "skipped_simulations": {},
+  "comparison": {
+    "n_simulations_compared": 3,
+    "failed": {},
+    "without_properties": {},
+    "sections": {
+      "isothermal": {
+        "drawn": [
+          "BASALTadiabat",
+          "DMMadiabat",
+          "SILICAadiabat"
+        ],
+        "path_kind": {
+          "BASALTadiabat": "transect",
+          "DMMadiabat": "transect",
+          "SILICAadiabat": "transect"
+        },
+        "unplottable": {},
+        "property_r2": {
+          "rho": {
+            "gt_assemblage": 0.9999974609955631,
+            "emulated": 0.9999896300690169
+          },
+          "VP": {
+            "gt_assemblage": 0.9999979729153777,
+            "emulated": 0.9999921844578765
+          },
+          "VS": {
+            "gt_assemblage": 0.9999974955664062,
+            "emulated": 0.9999775499850974
+          },
+          "S": {
+            "gt_assemblage": 0.9999999678803569,
+            "emulated": 0.9999832783410871
+          },
+          "Cp": {
+            "gt_assemblage": 0.9997544261850932,
+            "emulated": 0.02809717273063228
+          },
+          "KS": {
+            "gt_assemblage": 0.9994827207313125,
+            "emulated": 0.9975515821400689
+          },
+          "alpha": {
+            "gt_assemblage": 0.9999843409138375,
+            "emulated": 0.010180536994251477
+          }
+        }
+      },
+      "isentropic": {
+        "drawn": [
+          "BASALTadiabat",
+          "DMMadiabat",
+          "SILICAadiabat"
+        ],
+        "path_kind": {
+          "BASALTadiabat": "transect",
+          "DMMadiabat": "transect",
+          "SILICAadiabat": "transect"
+        },
+        "unplottable": {},
+        "property_r2": {
+          "rho": {
+            "gt_assemblage": 0.9999974609955631,
+            "emulated": 0.9999655974148632
+          },
+          "VP": {
+            "gt_assemblage": 0.9999979729153777,
+            "emulated": 0.9999640601086218
+          },
+          "VS": {
+            "gt_assemblage": 0.9999974955664062,
+            "emulated": 0.9999083673547376
+          },
+          "S": {
+            "gt_assemblage": 0.9999999678803569,
+            "emulated": 0.9999796437795155
+          },
+          "Cp": {
+            "gt_assemblage": 0.9997544261850932,
+            "emulated": -94.86665915220195
+          },
+          "KS": {
+            "gt_assemblage": 0.9994827207313125,
+            "emulated": 0.9989160530422604
+          },
+          "alpha": {
+            "gt_assemblage": 0.9999843409138375,
+            "emulated": -81.44144088227615
+          }
+        }
+      }
+    },
+    "plot_failures": {}
+  }
+}
