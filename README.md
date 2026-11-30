@@ -22,7 +22,7 @@ nGibbs provides fast neural-network emulators of MELTS (rhyolite-MELTS 1.0.2 and
 - [Tutorials](#tutorials)
 - [Package layout](#package-layout)
 - [Roadmap](#roadmap)
-- [Citing nGibbs](#citing-ngibbs)
+- [How to cite](#how-to-cite)
 - [License](#license)
 
 ---
@@ -452,9 +452,46 @@ Data generation, processing and training are documented in [DEVELOPMENT.md](DEVE
 
 ---
 
-## Citing nGibbs
+## How to cite
 
-If you use nGibbs in your research, please cite it with the metadata in [`CITATION.cff`](CITATION.cff). The concept DOI [10.5281/zenodo.20766922](https://doi.org/10.5281/zenodo.20766922) always resolves to the latest version. Please also cite MELTS or HeFESTo as appropriate.
+If you use nGibbs in your research, please cite the software itself **and** the thermodynamic models and tools behind the parts of nGibbs you used (listed below). The emulators are trained by these models, so credit belongs to their authors and developers as well.
+
+### nGibbs
+
+> Thyer, B. J., 2026. nGibbs: Neural network emulators for free energy minimizing silicate phase equilibria (version used) [Software]. Zenodo. https://doi.org/10.5281/zenodo.20766922
+
+Full metadata is in [`CITATION.cff`](CITATION.cff), and GitHub's "Cite this repository" button exports it as APA or BibTeX. The concept DOI [10.5281/zenodo.20766922](https://doi.org/10.5281/zenodo.20766922) always resolves to the latest version; please give the version number you used.
+
+### HeFESTo emulators
+
+If you use `HeFESToEmulatorCPU/GPU`, `HeFESToMarsEmulatorCPU/GPU`, or the HeFESTo EOS calculator (`get_property_hefesto_vectorized_from_assemblage`), please also cite:
+
+1. Stixrude, L. and Lithgow-Bertelloni, C., 2005. Thermodynamics of mantle minerals – I. Physical properties. *Geophysical Journal International*, 162, pp.610–632. https://doi.org/10.1111/j.1365-246X.2005.02642.x
+2. Stixrude, L. and Lithgow-Bertelloni, C., 2011. Thermodynamics of mantle minerals – II. Phase equilibria. *Geophysical Journal International*, 184, pp.1180–1213. https://doi.org/10.1111/j.1365-246X.2010.04890.x
+3. Stixrude, L. and Lithgow-Bertelloni, C., 2024. Thermodynamics of mantle minerals – III. The role of iron. *Geophysical Journal International*, 237, pp.1699–1733. https://doi.org/10.1093/gji/ggae126
+
+### MELTS emulators
+
+If you use any MELTS emulator (`MELTS102EmulatorCPU/GPU` or `MELTS120EmulatorCPU/GPU`), please also cite:
+
+1. Smith, P.M. and Asimow, P.D., 2005. Adiabat_1ph: A new public front-end to the MELTS, pMELTS, and pHMELTS models. *Geochemistry, Geophysics, Geosystems*, 6(2). https://doi.org/10.1029/2004GC000816
+2. Ghiorso, M.S. and Sack, R.O., 1995. Chemical mass transfer in magmatic processes IV. A revised and internally consistent thermodynamic model for the interpolation and extrapolation of liquid-solid equilibria in magmatic systems at elevated temperatures and pressures. *Contributions to Mineralogy and Petrology*, 119(2), pp.197–212. https://doi.org/10.1007/BF00307281
+3. Asimow, P.D. and Ghiorso, M.S., 1998. Algorithmic modifications extending MELTS to calculate subsolidus phase relations. *American Mineralogist*, 83(9–10), pp.1127–1132. https://doi.org/10.2138/am-1998-9-1022
+
+**rhyolite-MELTS 1.0.2** (`MELTS102Emulator`), also cite:
+
+- Gualda, G.A.R., Ghiorso, M.S., Lemons, R.V. and Carley, T.L., 2012. Rhyolite-MELTS: a modified calibration of MELTS optimized for silica-rich, fluid-bearing magmatic systems. *Journal of Petrology*, 53(5), pp.875–890. https://doi.org/10.1093/petrology/egr080
+
+**rhyolite-MELTS 1.2.0** (`MELTS120Emulator`), also cite Gualda et al. (2012), above, and:
+
+- Ghiorso, M.S. and Gualda, G.A.R., 2015. An H2O–CO2 mixed fluid saturation model compatible with rhyolite-MELTS. *Contributions to Mineralogy and Petrology*, 169(6), p.53. https://doi.org/10.1007/s00410-015-1141-8
+
+### Physical properties for MELTS systems
+
+If you compute thermodynamic or physical properties of MELTS assemblages (`outputs=['ptt_props']` or `get_property_melts_vectorized_from_assemblage`), please also cite:
+
+1. Gleeson, M.L.M., Wieser, P.E., Antoshechkina, P. and Riel, N., 2025. PetThermoTools: a fast, flexible, and accessible Python3 package for performing thermodynamic calculations. *EarthArXiv*. https://doi.org/10.31223/X5ZX8F
+2. Antoshechkina, P.M. and Ghiorso, M.S., 2018. MELTS for MATLAB: A new educational and research tool for computational thermodynamics. *AGU Fall Meeting Abstracts*, 2018, ED44B-23.
 
 ## License
 
